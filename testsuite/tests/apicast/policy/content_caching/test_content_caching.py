@@ -6,6 +6,7 @@ import time
 import uuid
 
 import pytest
+import pytest_persistence
 from packaging.version import Version
 
 from testsuite import TESTED_VERSION, rawobj
@@ -40,6 +41,7 @@ def backend_default(private_base_url, custom_backend):
     return custom_backend("backend_default", endpoint=private_base_url("echo_api"))
 
 
+@pytest_persistence.exclude
 @pytest.fixture(scope="module")
 def client(api_client):
     """Apicast needs to load configuration in order to cache incomming requests"""
